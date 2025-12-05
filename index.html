@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机图片惊喜</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh; /* 保证最小高度占满屏幕 */
+            background-color: #fce4ec; /* 浅粉色背景，可以自己改 */
+            margin: 0;
+            padding: 20px; /* 防止内容贴边 */
+            box-sizing: border-box;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            max-width: 90%; /* 适配手机宽度 */
+            width: 400px;
+        }
+        h1 {
+            color: #d81b60;
+            margin-bottom: 25px;
+        }
+        button {
+            background-color: #d81b60; /* 按钮颜色 */
+            color: white;
+            padding: 15px 40px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px; /* 圆角按钮 */
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(216, 27, 96, 0.3);
+            margin-bottom: 30px; /* 按钮和图片之间的距离 */
+        }
+        button:hover {
+            background-color: #ad1457; /* 鼠标悬停变色 */
+            transform: translateY(-2px); /* 微微上浮效果 */
+        }
+        
+        /* 图片展示区域 */
+        #image-display-area {
+            width: 100%;
+            min-height: 200px; /* 预留高度，防止页面跳动 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 图片本身的样式 */
+        #random-image {
+            max-width: 100%; /* 保证图片不超出容器宽度 */
+            max-height: 400px; /* 限制最大高度，防止图片太长 */
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none; /* 一开始隐藏图片 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✨ 点击接收今日份惊喜 ✨</h1>
+        <button onclick="showRandomImage()">点我！</button>
+        
+        <div id="image-display-area">
+            <img id="random-image" src="" alt="随机惊喜">
+        </div>
+    </div>
+
+    <script>
+        function showRandomImage() {
+            // 1. 定义图片列表 (这里的文件名必须和你上传到 GitHub 的一模一样)
+            // 如果你的图片是 png 格式，记得把下面的 .jpg 改成 .png
+            const images = [
+                'img1.jpg',
+                'img2.jpg',
+                'img3.jpg'
+            ];
+            
+            // 2. 生成一个 0 到 2 的随机整数 (因为数组有3个元素，索引是0,1,2)
+            const randomIndex = Math.floor(Math.random() * images.length);
+            
+            // 3. 选中对应的图片文件名
+            const selectedImage = images[randomIndex];
+            
+            // 4. 获取页面上的图片元素
+            const imgElement = document.getElementById('random-image');
+            
+            // 5. 修改图片的 src 属性，让它显示选中的图片
+            imgElement.src = selectedImage;
+            
+            // 6. 让图片显示出来 (把 display: none 改为 display: block)
+            imgElement.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
